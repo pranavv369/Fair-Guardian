@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fare Guardian – Bengaluru</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body><main>
+<div class="hd"><h1>Fare Guardian</h1><div class="hr"><select id="lang" aria-label="Language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option></select><button class="btn alt" id="theme" aria-label="Switch colour theme"></button></div></div>
+<p class="sub">Bengaluru auto fare checker · works offline · location stays on your phone</p>
+
+<div class="meter" aria-live="polite">
+<small>Fair fare so far</small>
+<div class="big" id="mFare">₹36</div>
+<div class="row"><span id="mKm">0.0 km</span><span id="mWait">wait 0 min</span><span id="mNight">day rate</span></div>
+</div>
+
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="bar">Bargain</button>
+<button role="tab" aria-selected="false" data-t="tour">Tourist</button>
+<button role="tab" aria-selected="false" data-t="est">Estimate</button>
+<button role="tab" aria-selected="false" data-t="live">Live trip</button>
+<button role="tab" aria-selected="false" data-t="quote">Check quote</button>
+<button role="tab" aria-selected="false" data-t="transit">Bus &amp; Metro</button>
+</nav>
+
+<section id="bar" class="on">
+<div class="two"><div><label for="bf">From</label><input id="bf" type="text" list="places" placeholder="e.g. Majestic" autocomplete="off"></div>
+<div><label for="bt">To</label><input id="bt" type="text" list="places" placeholder="e.g. Indiranagar" autocomplete="off"></div></div>
+<div class="btns" style="margin-top:8px"><button class="btn alt" id="loc">Use my location</button></div>
+<p class="note" id="bnote" style="margin:6px 0 0">Pick where you are and where you're going.</p>
+<label for="bq">Driver asked (₹)</label>
+<input id="bq" type="text" inputmode="numeric" placeholder="250">
+<label for="ap">App price, if you checked (Ola / Uber / Rapido, optional)</label>
+<input id="ap" type="text" inputmode="numeric" placeholder="e.g. 210">
+<div class="two"><div><label for="exb">Toll / parking paid (₹, optional)</label><input id="exb" class="sx" data-k="ex" type="text" inputmode="numeric" placeholder="0"></div><div><label for="ppb">Riders sharing the fare</label><input id="ppb" class="sx" data-k="ppl" type="number" min="1" max="3" value="1"></div></div>
+<div class="res" id="bres"></div>
+</section>
+<section id="tour">
+<label for="th">I just arrived at</label>
+<select id="th" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px"></select>
+<p class="note" id="tnote" style="margin:8px 0"></p>
+<div id="tlist"></div>
+</section>
+<section id="est">
+<div class="two"><div><label for="from">From</label><input id="from" type="text" list="places" placeholder="e.g. Majestic" autocomplete="off"></div>
+<div><label for="to">To</label><input id="to" type="text" list="places" placeholder="e.g. Indiranagar" autocomplete="off"></div></div>
+<datalist id="places"></datalist>
+<p class="note" id="routeNote" style="margin:6px 0 0">Pick two places to fill the distance, or type the distance yourself.</p>
+<div class="two"><div><label for="km">Distance (km)</label><input id="km" type="number" min="0" step="0.1" value="7"></div>
+<div><label for="wt">Waiting (min)</label><input id="wt" type="number" min="0" step="1" value="0"></div></div>
+<div class="two"><div><label for="lug">Luggage (kg)</label><input id="lug" type="number" min="0" step="5" value="0"></div>
+<div class="chk"><input id="night" type="checkbox"><label for="night" style="margin:0">Night (10pm–5am)</label></div></div>
+<div class="two"><div><label for="exe">Toll / parking paid (₹, optional)</label><input id="exe" class="sx" data-k="ex" type="text" inputmode="numeric" placeholder="0"></div><div><label for="ppe">Riders sharing the fare</label><input id="ppe" class="sx" data-k="ppl" type="number" min="1" max="3" value="1"></div></div>
+<div class="res" id="estRes"></div>
+</section>
+
+<section id="live">
+<p style="margin:0 0 6px;font-size:14px">Track a real ride with GPS, or run a simulated ride for the demo.</p>
+<div class="btns">
+<button class="btn" id="gps">Start GPS trip</button>
+<button class="btn alt" id="sim">Simulate ride</button>
+<button class="btn alt" id="stop">Signal stop: off</button>
+<button class="btn alt" id="end">End trip</button>
+</div>
+<div class="res" id="liveRes">No trip running.</div>
+</section>
+
+<section id="quote">
+<label for="q">What did the driver say? (type like you'd say it)</label>
+<input id="q" type="text" placeholder="bhaiya 250 bol raha hai Indiranagar tak">
+<div class="chk"><input id="useLive" type="checkbox"><label for="useLive" style="margin:0">Use distance from Live trip</label></div>
+<div class="btns"><button class="btn" id="chk">Check quote</button><button class="btn alt" id="spk">Speak to driver</button></div>
+<div class="res" id="qRes">Enter a quote to get a verdict.</div>
+</section>
+
+<section id="transit">
+<div class="two"><div><label for="tf">From</label><input id="tf" type="text" list="places" placeholder="e.g. Koramangala" autocomplete="off"></div>
+<div><label for="tt">To</label><input id="tt" type="text" list="places" placeholder="e.g. Indiranagar" autocomplete="off"></div></div>
+<div class="res" id="trRes">Pick two places to compare auto, bus and metro.</div>
+<details class="d" style="margin-top:12px" open>
+<summary>Bus services: BMTC Bengaluru + KSRTC statewide (4,434 BMTC codes; 151 KSRTC stations)</summary>
+<div class="in">
+<p class="note">BMTC lists Bengaluru city-bus route codes. KSRTC lists intercity services by station and timetable, not one statewide fixed route-number list.</p>
+<div id="bmtcDirectory"></div>
+<h3 style="font-size:15px;margin:14px 0 4px">KSRTC — Karnataka-wide station timetables</h3>
+<p class="note" style="margin:0 0 8px">Search a station and open its official timetable for destinations, service classes and departure times.</p>
+<label for="ksrtcSearch">Search a station or terminal</label>
+<input id="ksrtcSearch" type="text" placeholder="e.g. Bengaluru, Mysuru, Mangaluru" autocomplete="off">
+<div class="note" id="ksrtcCount" aria-live="polite"></div>
+<div id="ksrtcResults"></div>
+<p class="note">Station list snapshot: 5 October 2026. It includes Karnataka stations and some out-of-state terminals served by KSRTC. Timetables can change; PDF links need an internet connection. <a href="https://ksrtc.karnataka.gov.in/new-page/Bus%20station%20wise%20services/en" target="_blank" rel="noopener">Open the latest official KSRTC station list</a>.</p>
+</div>
+</details>
+</section>
+
+
+
+<p class="note">Tariff: Bengaluru RTA notification effective 1 Aug 2025 (₹36 first 2 km, ₹18/km after, night ×1.5, wait free 5 min then ₹10/15 min, luggage free up to 20 kg). Applies within BBMP limits. Estimates only — check the latest notification before relying on it.</p>
+</main>
+<script src="data/bmtc-routes.js"></script>
+<script src="data/ksrtc-stations.js"></script>
+<script src="app.js"></script>
+</body></html>
